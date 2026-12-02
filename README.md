@@ -49,6 +49,7 @@ try {
         // Error Code: error.errorCode
         // Error Message: error.errorMessage
         // Documentation URL: error.documentationUrl 
+        // Site's HTTP status code for "host_returned_error": error.returnedStatusCode
     } else if (error instanceof screenshotone.ConnectionError) {
         // The connection to the API failed, for example with ECONNRESET.
         // error.message explains what happened and what usually causes it.

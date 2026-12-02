@@ -4,14 +4,20 @@ export default class APIError extends Error {
     public readonly errorCode?: string;
     public readonly errorMessage?: string;
     public readonly documentationUrl?: string;
+    /**
+     * The HTTP status code the target site returned, for example 404 or 503.
+     * Set for the "host_returned_error" error code.
+     */
+    public readonly returnedStatusCode?: number;
 
-    constructor(message: string, httpStatusCode?: number, errorCode?: string, errorMessage?: string, documentationUrl?: string) {
+    constructor(message: string, httpStatusCode?: number, errorCode?: string, errorMessage?: string, documentationUrl?: string, returnedStatusCode?: number) {
         super(message);
 
         this.httpStatusCode = httpStatusCode;
         this.errorCode = errorCode;
         this.errorMessage = errorMessage;
         this.documentationUrl = documentationUrl;
+        this.returnedStatusCode = returnedStatusCode;
     }
 }
 

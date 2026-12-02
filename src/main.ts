@@ -97,6 +97,11 @@ function networkFailureCode(error: unknown): string | undefined {
 
 // the request URL without its query and fragment, which hold the access key
 // and the signature, whatever the URL's form
+function returnedStatusCode(data: any): number | undefined {
+    const code = Number(data?.returned_status_code);
+    return Number.isInteger(code) && code > 0 ? code : undefined;
+}
+
 function withoutQuery(url: string): string {
     return url.split(/[?#]/, 1)[0];
 }
@@ -376,7 +381,8 @@ export class Client {
                     response.status,
                     data?.error_code,
                     data?.error_message,
-                    data?.documentation_url
+                    data?.documentation_url,
+                    returnedStatusCode(data)
                 );
             } catch (e) {
                 if (e instanceof APIError || e instanceof ConnectionError) {
@@ -413,7 +419,8 @@ export class Client {
                     response.status,
                     data?.error_code,
                     data?.error_message,
-                    data?.documentation_url
+                    data?.documentation_url,
+                    returnedStatusCode(data)
                 );
             } catch (e) {
                 if (e instanceof APIError || e instanceof ConnectionError) {
@@ -482,7 +489,8 @@ export class Client {
                 response.status,
                 data?.error_code,
                 data?.error_message,
-                data?.documentation_url
+                data?.documentation_url,
+                returnedStatusCode(data)
             );
         });
     }
